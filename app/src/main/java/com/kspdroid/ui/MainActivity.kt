@@ -45,7 +45,7 @@ class MainActivity : AppCompatActivity() {
 
         // Inisialisasi native layer
         if (!NativeBridge.init(filesDir.absolutePath, cacheDir.absolutePath)) {
-            toast("Native layer gagal dimuat: ${NativeBridge.getLastError()}")
+            toast("Native layer gagal dimuat: ${NativeBridge.lastError}")
         }
 
         requestPermissionsIfNeeded()

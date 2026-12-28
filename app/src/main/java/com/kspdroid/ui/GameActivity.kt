@@ -108,7 +108,7 @@ class GameActivity : AppCompatActivity(), SurfaceHolder.Callback {
         )
         running = gamePid > 0
         if (!running) {
-            toast("Gagal menjalankan KSP: ${NativeBridge.getLastError()}")
+            toast("Gagal menjalankan KSP: ${NativeBridge.lastError}")
         } else {
             // Jalankan service foreground supaya game tidak dibunuh OS
             startForegroundService(Intent(this, com.kspdroid.service.GameRuntimeService::class.java)
