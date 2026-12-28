@@ -3,33 +3,26 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
-    android:fillViewport="true"
-    android:padding="20dp">
+    android:background="?android:attr/colorBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="24dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:text="⚙ Pengaturan"
-            android:textColor="#4FC3F7"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
+        <!-- ===== Perangkat ===== -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="?attr/colorSurfaceVariant"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="0dp"
-            app:strokeColor="?attr/colorOutline"
-            app:strokeWidth="1dp">
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -38,75 +31,121 @@
                 android:padding="16dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Profil Perangkat"
-                    android:textColor="#4FC3F7"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                    style="@style/AppTheme.CardHeader"
+                    android:text="PERANGKAT" />
+
+                <TextView
+                    style="@style/AppTheme.FieldLabel"
+                    android:text="Profil perangkat" />
+
                 <Spinner
                     android:id="@+id/spinnerProfile"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginTop="6dp"
                     android:background="@drawable/bg_field" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== Grafis ===== -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/renderer"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="13sp" />
+                    style="@style/AppTheme.CardHeader"
+                    android:text="GRAFIS" />
+
+                <TextView
+                    style="@style/AppTheme.FieldLabel"
+                    android:text="@string/renderer" />
+
                 <Spinner
                     android:id="@+id/spinnerRenderer"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginTop="6dp"
                     android:background="@drawable/bg_field" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/box64_preset"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="13sp" />
-                <Spinner
-                    android:id="@+id/spinnerPreset"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginBottom="16dp"
-                    android:background="@drawable/bg_field" />
+                    style="@style/AppTheme.FieldLabel"
+                    android:text="@string/resolution" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/resolution"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="13sp" />
                 <Spinner
                     android:id="@+id/spinnerResolution"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:layout_marginBottom="16dp"
+                    android:layout_marginTop="6dp"
                     android:background="@drawable/bg_field" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/fps_limit"
-                    android:textColor="?attr/colorOnSurfaceVariant"
-                    android:textSize="13sp" />
+                    style="@style/AppTheme.FieldLabel"
+                    android:text="@string/fps_limit" />
+
                 <Spinner
                     android:id="@+id/spinnerFps"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_field" />
+
+                <CheckBox
+                    android:id="@+id/cbZink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/zink"
+                    android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== Runtime ===== -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    style="@style/AppTheme.CardHeader"
+                    android:text="RUNTIME" />
+
+                <TextView
+                    style="@style/AppTheme.FieldLabel"
+                    android:text="@string/box64_preset" />
+
+                <Spinner
+                    android:id="@+id/spinnerPreset"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="6dp"
                     android:background="@drawable/bg_field" />
 
                 <CheckBox
                     android:id="@+id/cbVsync"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     android:text="@string/vsync"
                     android:textColor="?attr/colorOnSurface" />
 
@@ -117,33 +156,22 @@
                     android:text="@string/audio"
                     android:textColor="?attr/colorOnSurface" />
 
-                <CheckBox
-                    android:id="@+id/cbZink"
-                    android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/tvNativeVersion"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/zink"
-                    android:textColor="?attr/colorOnSurface" />
+                    android:layout_marginTop="8dp"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="12sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <TextView
-            android:id="@+id/tvNativeVersion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:textColor="#78909C"
-            android:textSize="12sp" />
-
         <Button
             android:id="@+id/btnSave"
+            style="@style/AppTheme.Button"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:backgroundTint="#4FC3F7"
-            android:text="@string/save"
-            android:textColor="#06182A"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:cornerRadius="12dp" />
+            android:layout_height="wrap_content"
+            android:text="@string/save" />
 
     </LinearLayout>
 </ScrollView>
