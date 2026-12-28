@@ -158,13 +158,16 @@ class MainActivity : AppCompatActivity() {
     private fun readVersion(f: File): String =
         if (f.exists()) f.readText().trim().take(32) else ""
 
-    private fun readUnityVersion(f: File): String =
+    private fun readUnityVersion(f: File): String {
         try {
             if (!f.exists()) return ""
             val bytes = f.readBytes()
             val s = String(bytes, Charsets.ISO_8859_1)
-            Regex("""(\d{4}\.\d+\.\d+[a-z]\d+)""").find(s)?.value ?: ""
-        } catch (_: Exception) { "" }
+            return Regex("""(\d{4}\.\d+\.\d+[a-z]\d+)""").find(s)?.value ?: ""
+        } catch (_: Exception) {
+            return ""
+        }
+    }
 
     private fun resolvePath(uri: Uri): String? {
         // Untuk document tree URI, path biasanya /storage/emulated/0/...

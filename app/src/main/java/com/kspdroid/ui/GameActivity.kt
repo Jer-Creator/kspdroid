@@ -69,11 +69,13 @@ class GameActivity : AppCompatActivity(), SurfaceHolder.Callback {
             setPadding(16, 16, 16, 16)
         }
 
-        val root = FrameLayout(this).apply {
-            addView(surfaceView, FrameLayout.LayoutParams(-1, -1))
-            addView(overlay, FrameLayout.LayoutParams(-1, -1))
-            addView(hud, FrameLayout.LayoutParams(-2, -2))
-        }
+        val root = FrameLayout(this)
+        root.addView(surfaceView, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        root.addView(overlay, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+        root.addView(hud, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT))
         setContentView(root)
 
         touchHandler = KspTouchHandler(1, 1).apply {

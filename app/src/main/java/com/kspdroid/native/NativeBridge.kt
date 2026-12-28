@@ -80,16 +80,15 @@ object NativeBridge {
     external fun shutdown(): Boolean
     external fun getLastError(): String
 
-    companion object {
-        const val TOUCH_DOWN = 0
-        const val TOUCH_UP = 1
-        const val TOUCH_MOVE = 2
-        const val MOUSE_DOWN = 0
-        const val MOUSE_UP = 1
-        const val MOUSE_MOVE = 2
+    // ─── Konstanta (object tidak boleh punya companion object) ───
+    const val TOUCH_DOWN = 0
+    const val TOUCH_UP = 1
+    const val TOUCH_MOVE = 2
+    const val MOUSE_DOWN = 0
+    const val MOUSE_UP = 1
+    const val MOUSE_MOVE = 2
 
-        const val RENDERER_VULKAN = 0
-        const val RENDERER_OPENGL = 1
-        const val RENDERER_GLES = 2
-    }
+    const val RENDERER_VULKAN = 0
+    const val RENDERER_OPENGL = 1
+    const val RENDERER_GLES = 2
 }
