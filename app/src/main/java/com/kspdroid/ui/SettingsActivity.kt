@@ -38,31 +38,31 @@ class SettingsActivity : AppCompatActivity() {
         // ── Profil perangkat ──
         val profiles = DeviceProfile.values()
         profileSpinner.adapter = android.widget.ArrayAdapter(this,
-            android.R.layout.simple_spinner_dropdown_item, profiles.map { it.label })
+            R.layout.item_spinner, profiles.map { it.label })
         profileSpinner.setSelection(profiles.indexOf(cfg.deviceProfile).coerceAtLeast(0))
 
         // ── Renderer ──
         val renderers = Renderer.values()
         rendererSpinner.adapter = android.widget.ArrayAdapter(this,
-            android.R.layout.simple_spinner_dropdown_item, renderers.map { it.label })
+            R.layout.item_spinner, renderers.map { it.label })
         rendererSpinner.setSelection(renderers.indexOf(cfg.renderer))
 
         // ── Preset Box64 ──
         val presets = Box64Preset.values()
         presetSpinner.adapter = android.widget.ArrayAdapter(this,
-            android.R.layout.simple_spinner_dropdown_item, presets.map { it.label })
+            R.layout.item_spinner, presets.map { it.label })
         presetSpinner.setSelection(presets.indexOf(cfg.box64Preset))
 
         // ── Resolusi ──
         val resolutions = listOf("800x600", "960x540", "1024x576", "1280x720", "1600x900", "1920x1080")
         resSpinner.adapter = android.widget.ArrayAdapter(this,
-            android.R.layout.simple_spinner_dropdown_item, resolutions)
+            R.layout.item_spinner, resolutions)
         resSpinner.setSelection(resolutions.indexOf(cfg.resolution).coerceAtLeast(1))
 
         // ── FPS ──
         val fpsOpts = listOf(24, 30, 45, 60)
         fpsSpinner.adapter = android.widget.ArrayAdapter(this,
-            android.R.layout.simple_spinner_dropdown_item, fpsOpts.map { "$it FPS" })
+            R.layout.item_spinner, fpsOpts.map { "$it FPS" })
         fpsSpinner.setSelection(fpsOpts.indexOf(cfg.fpsLimit).coerceAtLeast(1))
 
         cbVsync.isChecked = cfg.vsync

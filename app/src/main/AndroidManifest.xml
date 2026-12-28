@@ -46,6 +46,11 @@
             android:theme="@style/Theme.KSPDroid.Fullscreen"
             android:screenOrientation="landscape" />
 
+        <activity
+            android:name=".ui.SettingsActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden" />
+
         <service
             android:name=".service.GameRuntimeService"
             android:foregroundServiceType="mediaPlayback"

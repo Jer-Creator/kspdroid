@@ -99,7 +99,8 @@ class MainActivity : AppCompatActivity() {
                 detection = saved
                 renderStatus()
             } else {
-                binding.tvStatus.text = "KSP tidak ditemukan. Tekan 'Pilih Folder'."
+                binding.tvStatus.text = "KSP belum terdeteksi. Tekan 'Pilih Folder KSP' untuk menunjuk folder berisi KSP.x86_64."
+                renderConfig()
             }
         }
     }
@@ -144,14 +145,17 @@ class MainActivity : AppCompatActivity() {
             appendLine("Unity: ${detection.unityVersion.ifEmpty { "-" }}")
         }
         binding.btnPlay.isEnabled = true
+        renderConfig()
+    }
 
+    private fun renderConfig() {
         val cfg = store.loadConfig()
         binding.tvConfig.text = buildString {
             appendLine("Profil   : ${cfg.deviceProfile.label}")
             appendLine("Renderer : ${cfg.renderer.label}")
             appendLine("Resolusi : ${cfg.resolution}")
-            appendLine("Preset   : ${cfg.box64Preset.label}")
-            appendLine("FPS cap  : ${cfg.fpsLimit}")
+            appendLine("Box64    : ${cfg.box64Preset.label}")
+            appendLine("Batas FPS: ${cfg.fpsLimit}")
         }
     }
 
