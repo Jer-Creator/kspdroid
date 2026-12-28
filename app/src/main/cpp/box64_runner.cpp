@@ -17,6 +17,8 @@
 #include <sstream>
 #include <cstdlib>
 #include <cstring>
+#include <cstdio>
+#include <cerrno>
 #include <unistd.h>
 #include <sys/wait.h>
 #include <sys/types.h>

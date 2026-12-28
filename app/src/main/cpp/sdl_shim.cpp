@@ -15,6 +15,7 @@
 #include <android/log.h>
 #include <android/native_window_jni.h>
 #include <dlfcn.h>
+#include <cstdint>
 #include <string>
 #include <cstring>
 
@@ -23,6 +24,10 @@
 #define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, TAG, __VA_ARGS__)
 
 namespace sdlshim {
+
+// ─── Tipe dasar ala SDL (tanpa perlu header SDL) ───
+typedef uint32_t Uint32;
+typedef uint8_t  Uint8;
 
 // ─── Pointer ke SDL2 API ───
 typedef struct SDL_Window SDL_Window;
