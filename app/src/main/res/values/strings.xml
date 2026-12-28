@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KSPDroid</string>
+    <string name="app_tagline">Kerbal Space Program di Android</string>
+
+    <string name="pick_folder">Pilih Folder KSP</string>
+    <string name="play">▶  MULAI KSP</string>
+    <string name="settings">⚙  Pengaturan</string>
+    <string name="open_gamedata">📂 Buka GameData</string>
+    <string name="verify">✓ Verifikasi Instalasi</string>
+
+    <string name="status_searching">Mencari instalasi KSP…</string>
+    <string name="config_title">Konfigurasi Saat Ini</string>
+
+    <string name="settings_title">Pengaturan KSPDroid</string>
+    <string name="renderer">Renderer</string>
+    <string name="box64_preset">Preset Box64</string>
+    <string name="resolution">Resolusi</string>
+    <string name="fps_limit">Batas FPS</string>
+    <string name="vsync">VSync</string>
+    <string name="audio">Audio</string>
+    <string name="zink">Zink (OpenGL via Vulkan)</string>
+    <string name="save">Simpan</string>
+</resources>
