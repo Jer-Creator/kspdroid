@@ -1,12 +1,12 @@
-# Build Guide KSPDroid (untuk pemula)
+# KSPDroid Build Guide (for Beginners)
 
-## Ringkasan
-KSPDroid = launcher Android untuk menjalankan **KSP Linux build** via **Box64**.
-Kamu tetap perlu **KSP Linux build legal** (dari Steam/GOG) — app ini TIDAK menyertakan file game.
+## Overview
+KSPDroid is an Android launcher for running the **KSP Linux build** via **Box64**.
+You still need a **legal KSP Linux build** (from Steam/GOG) — this app does **not** include game files.
 
 ---
 
-## 1. Prasyarat di PC kamu
+## 1. PC Prerequisites
 
 - **Android Studio** (Hedgehog 2023.1.1 atau lebih baru)
 - **Android SDK 34** (bisa install via Android Studio SDK Manager)
@@ -14,16 +14,16 @@ Kamu tetap perlu **KSP Linux build legal** (dari Steam/GOG) — app ini TIDAK me
 - **CMake 3.22.1+**
 - **Git** + terminal
 
-## 2. Buka project
+## 2. Open the Project
 
-1. Taruh folder `KSPDroid/` di PC kamu
-2. Android Studio → **Open** → pilih folder `KSPDroid`
-3. Tunggu Gradle sync selesai
+1. Place the `KSPDroid/` folder on your PC
+2. Android Studio → **Open** → select the `KSPDroid` folder
+3. Wait for Gradle sync to finish
 
-## 3. Build Box64 + SDL2 (sekali saja)
+## 3. Build Box64 + SDL2 (One Time)
 
 ```bash
-# Di terminal dalam folder KSPDroid
+# In the terminal inside the KSPDroid folder
 export ANDROID_NDK_HOME=$HOME/Android/Sdk/ndk/26.1.10909125
 
 # Clone & build Box64 → app/src/main/jniLibs/arm64-v8a/libbox64.so
@@ -33,45 +33,45 @@ sh scripts/build-box64.sh
 sh scripts/build-sdl2.sh
 ```
 
-> **Catatan:** build Box64 butuh waktu 10–30 menit. Ini cross-compile biasa,
-> wajar lambat. SDL2 lebih cepat.
+> **Note:** Building Box64 takes 10–30 minutes. This is a normal cross-compilation
+> and may be slow. SDL2 builds faster.
 
-## 4. Siapkan file KSP di HP
+## 4. Prepare the KSP Files on the Phone
 
-KSP Linux build, salin ke penyimpanan HP, misalnya folder:
+Copy the KSP Linux build to the phone storage, for example:
 ```
 /storage/emulated/0/KSP/
-├── KSP.x86_64          ← executable utama
-├── KSP_Data/           ← aset Unity
-├── GameData/           ← tempat mod
-└── build.txt           ← versi
+├── KSP.x86_64          ← main executable
+├── KSP_Data/           ← Unity assets
+├── GameData/           ← mods directory
+└── build.txt           ← version
 ```
 
-## 5. Build & install APK
+## 5. Build and Install the APK
 
-- Android Studio → **Build** → **Build APK(s)** → dapatkan APK di `app/build/outputs/apk/`
-- Install ke HP
-- Buka app → izinkan akses storage → **Pilih Folder KSP** → arahkan ke folder KSP
+- Android Studio → **Build** → **Build APK(s)** → find the APK in `app/build/outputs/apk/`
+- Install it on the phone
+- Open the app → grant storage access → **Select KSP Folder** → choose the KSP folder
 
-## 6. Main!
+## 6. Play!
 
-- Tekan **▶ MULAI KSP**
-- Layar game muncul dengan overlay touch control di atasnya
-- Gunakan tombol virtual: throttle, stage, SAS, RCS, map, zoom, time warp
+- Tap **▶ START KSP**
+- The game screen appears with a touch-control overlay
+- Use the virtual buttons: throttle, stage, SAS, RCS, map, zoom, time warp
 
 ---
 
 ## Troubleshooting
 
-| Masalah | Solusi |
+| Issue | Solution |
 |---------|--------|
-| "Native layer gagal dimuat" | Pastikan `libbox64.so`, `libSDL2.so`, `libkspdroid.so` ada di jniLibs sebelum build |
-| KSP crash saat load | Coba preset Box64 "Compatibility" di Pengaturan |
-| Layar hitam | Ganti renderer ke OpenGL (Zink) atau turunkan resolusi |
-| Game lambat | Set FPS cap 30, matikan VSync, turunkan resolusi ke 1024x576 |
+| "Native layer failed to load" | Make sure `libbox64.so`, `libSDL2.so`, and `libkspdroid.so` are in jniLibs before building |
+| KSP crashes while loading | Try the Box64 "Compatibility" preset in Settings |
+| Black screen | Switch the renderer to OpenGL (Zink) or lower the resolution |
+| Game is slow | Set the FPS cap to 30, disable VSync, and lower the resolution to 1024x576 |
 
 ---
 
 ## Legal
-KSPDroid tidak menyertakan file game. Kamu wajib punya salinan KSP Linux yang legal.
-Proyek ini untuk penggunaan pribadi.
+KSPDroid does not include game files. You must own a legal copy of KSP for Linux.
+This project is intended for personal use.

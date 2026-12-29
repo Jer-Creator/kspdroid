@@ -2,7 +2,7 @@
 # ─────────────────────────────────────────────────────────────
 #  build-box64.sh — cross-compile Box64 untuk Android arm64
 #
-#  Prasyarat:
+#  Prerequisites:
 #    - Android NDK r26+ (set $ANDROID_NDK_HOME)
 #    - cmake >= 3.22, git, make
 #
@@ -11,7 +11,7 @@
 set -e
 
 if [ -z "$ANDROID_NDK_HOME" ]; then
-  echo "ERROR: set ANDROID_NDK_HOME ke folder NDK kamu"
+  echo "ERROR: set ANDROID_NDK_HOME to your NDK directory"
   echo "  contoh: export ANDROID_NDK_HOME=\$HOME/Android/Sdk/ndk/26.1.10909125"
   exit 1
 fi
@@ -27,7 +27,7 @@ if [ ! -d "$SRC" ]; then
   git clone --depth 1 --branch v0.2.8 https://github.com/ptitSeb/box64.git "$SRC"
 fi
 
-echo "==> Konfigurasi CMake untuk Android arm64…"
+echo "==> Configuring CMake for Android arm64…"
 cmake -S "$SRC" -B "$BUILD" \
   -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN" \
   -DANDROID_ABI=arm64-v8a \

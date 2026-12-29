@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Tombol filled default: tanpa huruf kapital semua, sudut 12dp, tinggi 48dp -->
+    <!-- Default filled button: no all-caps text, 12dp corners, 48dp height -->
     <style name="AppTheme.Button" parent="Widget.Material3.Button">
         <item name="android:minWidth">0dp</item>
         <item name="android:layout_height">48dp</item>
@@ -26,7 +26,7 @@
         <item name="cornerRadius">12dp</item>
     </style>
 
-    <!-- Kartu gaya RimDroid: sudut 14dp, elevasi 2, permukaan container-high -->
+    <!-- RimDroid-style card: 14dp corners, elevation 2, high container surface -->
     <style name="AppTheme.Card" parent="Widget.Material3.CardView.Elevated">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -37,7 +37,7 @@
         <item name="cardBackgroundColor">?attr/colorSurfaceContainerHigh</item>
     </style>
 
-    <!-- Header seksi di dalam kartu: kecil, tebal, warna aksen -->
+    <!-- Section header inside a card: small, bold, accent-colored -->
     <style name="AppTheme.CardHeader" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -46,7 +46,7 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <!-- Label field pengaturan -->
+    <!-- Settings field label -->
     <style name="AppTheme.FieldLabel" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

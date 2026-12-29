@@ -20,7 +20,7 @@ import com.kspdroid.store.GameStore
 import java.io.File
 
 /**
- * Layar utama: deteksi instalasi KSP, konfigurasi, dan tombol Play.
+ * Main screen: KSP installation detection, configuration, and Play button.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -35,7 +35,7 @@ class MainActivity : AppCompatActivity() {
 
     private val notifPermLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { /* tidak fatal kalau ditolak */ }
+    ) { /* Not fatal if rejected */ }
 
     private val allFilesLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -45,7 +45,7 @@ class MainActivity : AppCompatActivity() {
         if (hasAllFilesAccess()) {
             if (pending != null) applyPickedFolder(pending) else autoDetectKsp()
         } else {
-            toast("Izin 'Akses semua file' belum diberikan")
+            toast("'All files access' permission has not been granted")
         }
     }
 
@@ -56,9 +56,9 @@ class MainActivity : AppCompatActivity() {
 
         store = GameStore(applicationContext)
 
-        // Inisialisasi native layer
+        // Initialize native layer
         if (!NativeBridge.init(filesDir.absolutePath, cacheDir.absolutePath)) {
-            toast("Native layer gagal dimuat: ${NativeBridge.lastError}")
+            toast("Native layer failed to load: ${NativeBridge.lastError}")
         }
 
         requestNotificationPermission()
@@ -77,7 +77,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnPlay.setOnClickListener {
             if (!detection.isInstalled) {
-                toast("Pilih folder KSP terlebih dahulu")
+                toast("Select a KSP folder first")
                 return@setOnClickListener
             }
             if (!hasAllFilesAccess()) {
@@ -93,7 +93,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.btnGamedata.setOnClickListener {
             if (!detection.isInstalled) {
-                toast("Pilih folder KSP terlebih dahulu")
+                toast("Select a KSP folder first")
                 return@setOnClickListener
             }
             openFolder(File(detection.gamePath, "GameData"))
@@ -109,8 +109,8 @@ class MainActivity : AppCompatActivity() {
     private fun autoDetectKsp() {
         if (!hasAllFilesAccess()) {
             detection = KspInstallation()
-            binding.tvSubtitle.text = "Izin belum diberikan"
-            binding.tvStatus.text = "KSPDroid butuh izin 'Akses semua file' untuk membaca folder game. Ketuk tulisan ini untuk membukanya."
+            binding.tvSubtitle.text = "Permission not granted"
+            binding.tvStatus.text = "KSPDroid needs 'All files access' permission to read the game folder. Tap this text to open settings."
             binding.btnPlay.isEnabled = false
             renderConfig()
             return
@@ -144,8 +144,8 @@ class MainActivity : AppCompatActivity() {
             }
             else -> {
                 detection = KspInstallation()
-                binding.tvSubtitle.text = "Belum terpasang"
-                binding.tvStatus.text = "KSP belum terdeteksi.\nTekan 'Pilih Folder', lalu arahkan ke folder yang berisi KSP.x86_64 dan KSP_Data."
+                binding.tvSubtitle.text = "Not installed"
+                binding.tvStatus.text = "KSP was not detected.\nTap 'Select Folder', then choose the folder containing KSP.x86_64 and KSP_Data."
                 binding.btnPlay.isEnabled = false
                 renderConfig()
             }
@@ -155,12 +155,12 @@ class MainActivity : AppCompatActivity() {
     private fun onGameFolderPicked(uri: Uri) {
         val path = resolvePath(uri)
         if (path == null) {
-            toast("Gagal membaca folder yang dipilih")
+            toast("Failed to read the selected folder")
             return
         }
         if (!hasAllFilesAccess()) {
             pendingPickPath = path
-            toast("Beri izin 'Akses semua file' untuk KSPDroid")
+            toast("Grant 'All files access' permission to KSPDroid")
             requestAllFilesAccess()
             return
         }
@@ -170,13 +170,13 @@ class MainActivity : AppCompatActivity() {
     private fun applyPickedFolder(path: String) {
         val dir = File(path)
         if (!dir.isDirectory) {
-            toast("Folder tidak bisa dibaca: $path")
+            toast("Folder cannot be read: $path")
             return
         }
         val exe = findExe(dir)
         if (exe == null) {
-            val listing = dir.listFiles()?.take(8)?.joinToString(", ") { it.name } ?: "tidak terbaca"
-            toast("KSP.x86_64 tidak ada di folder ini. Isi: $listing")
+            val listing = dir.listFiles()?.take(8)?.joinToString(", ") { it.name } ?: "unreadable"
+            toast("KSP.x86_64 was not found in this folder. Contents: $listing")
             return
         }
         val root = exe.parentFile ?: dir
@@ -189,10 +189,10 @@ class MainActivity : AppCompatActivity() {
         )
         store.saveInstallation(detection)
         renderStatus()
-        toast("KSP terdeteksi: ${detection.version.ifEmpty { root.name }}")
+        toast("KSP detected: ${detection.version.ifEmpty { root.name }}")
     }
 
-    /** Cari KSP.x86_64 di folder ini atau subfolder (maks 3 level). */
+    /** Find KSP.x86_64 in this folder or a subfolder (maximum 3 levels). */
     private fun findExe(dir: File, depth: Int = 0): File? {
         val direct = File(dir, "KSP.x86_64")
         if (direct.exists()) return direct
@@ -208,7 +208,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun verifyInstallation() {
         if (!detection.isInstalled) {
-            toast("Pilih folder KSP terlebih dahulu")
+            toast("Select a KSP folder first")
             return
         }
         val exe = File(detection.executablePath)
@@ -218,16 +218,16 @@ class MainActivity : AppCompatActivity() {
         val mods = if (gd.exists()) gd.listFiles()?.count { it.isDirectory } ?: 0 else 0
         detection = detection.copy(installedMods = List(mods) { "mod$it" })
         renderStatus()
-        toast(if (ok) "Instalasi valid. $mods folder di GameData." else "File game tidak lengkap (KSP_Data tidak ditemukan)!")
+        toast(if (ok) "Installation valid. $mods folders in GameData." else "Game files are incomplete (KSP_Data not found)!")
     }
 
     private fun renderStatus() {
-        binding.tvSubtitle.text = "Terpasang" +
+        binding.tvSubtitle.text = "Installed" +
             (if (detection.version.isNotEmpty()) " · v${detection.version}" else "")
         binding.tvStatus.text = buildString {
-            appendLine("✅ KSP terdeteksi")
+            appendLine("✅ KSP detected")
             appendLine("Path : ${detection.gamePath}")
-            appendLine("Versi: ${detection.version.ifEmpty { "-" }}")
+            appendLine("Version: ${detection.version.ifEmpty { "-" }}")
             appendLine("Unity: ${detection.unityVersion.ifEmpty { "-" }}")
         }
         binding.btnPlay.isEnabled = true
@@ -237,11 +237,11 @@ class MainActivity : AppCompatActivity() {
     private fun renderConfig() {
         val cfg = store.loadConfig()
         binding.tvConfig.text = buildString {
-            appendLine("Profil   : ${cfg.deviceProfile.label}")
+            appendLine("Profile  : ${cfg.deviceProfile.label}")
             appendLine("Renderer : ${cfg.renderer.label}")
-            appendLine("Resolusi : ${cfg.resolution}")
+            appendLine("Resolution: ${cfg.resolution}")
             appendLine("Box64    : ${cfg.box64Preset.label}")
-            appendLine("Batas FPS: ${cfg.fpsLimit}")
+            appendLine("FPS Limit: ${cfg.fpsLimit}")
         }
     }
 
@@ -260,7 +260,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * Ubah tree URI SAF ("primary:KSP_Extracted") menjadi path absolut
+     * Convert a SAF tree URI ("primary:KSP_Extracted") into an absolute path
      * ("/storage/emulated/0/KSP_Extracted").
      */
     private fun resolvePath(uri: Uri): String? {
@@ -280,7 +280,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openFolder(dir: File) {
-        if (!dir.exists()) { toast("Folder tidak ada"); return }
+        if (!dir.exists()) { toast("Folder does not exist"); return }
         try {
             val i = Intent(Intent.ACTION_VIEW).apply {
                 setDataAndType(Uri.fromFile(dir), "resource/folder")
@@ -304,7 +304,7 @@ class MainActivity : AppCompatActivity() {
             try {
                 allFilesLauncher.launch(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
             } catch (_: Exception) {
-                toast("Buka Pengaturan → Aplikasi → KSPDroid → Izin → Akses semua file")
+                toast("Open Settings → Apps → KSPDroid → Permissions → All files access")
             }
         }
     }

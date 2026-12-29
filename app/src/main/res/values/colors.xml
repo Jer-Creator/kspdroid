@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Aksen brand: hijau (terinspirasi palet RimDroid) -->
+    <!-- Brand accent: green (inspired by the RimDroid palette) -->
     <color name="ksp_primary">#2E7D32</color>
     <color name="ksp_on_primary">#FFFFFF</color>
     <color name="ksp_primary_container">#B4F0B6</color>
     <color name="ksp_on_primary_container">#00210A</color>
 
-    <!-- Skema Material 3 terang — netral silver-grey -->
+    <!-- Light Material 3 scheme — neutral silver-grey -->
     <color name="md_theme_secondary">#4F6354</color>
     <color name="md_theme_onSecondary">#FFFFFF</color>
     <color name="md_theme_secondaryContainer">#D2E8D6</color>

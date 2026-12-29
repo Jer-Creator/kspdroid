@@ -1,9 +1,9 @@
-# KSPDroid — Kerbal Space Program untuk Android
+# KSPDroid — Kerbal Space Program for Android
 
-Porting **KSP (Kerbal Space Program)** ke Android via **Box64**.
-Menggunakan Linux native build KSP — **tanpa Wine**, performa jauh lebih ringan.
+Ports **KSP (Kerbal Space Program)** to Android via **Box64**.
+Uses the native Linux build of KSP — **without Wine**, with significantly lower overhead.
 
-## Arsitektur
+## Architecture
 
 ```
 ┌──────────────────────────────────┐
@@ -15,18 +15,18 @@ Menggunakan Linux native build KSP — **tanpa Wine**, performa jauh lebih ringa
 ├──────────────────────────────────┤
 │   SDL2                           │ ← Video, Audio, Input
 ├──────────────────────────────────┤
-│   KSP.x86_64 + GameData/         │ ← Linux build KSP (user punya)
+│   KSP.x86_64 + GameData/         │ ← KSP Linux build (provided by the user)
 └──────────────────────────────────┘
 ```
 
-## Kenapa tanpa Wine?
+## Why without Wine?
 
-| Pendekatan | Performa | Complexity |
+| Approach | Performance | Complexity |
 |---|---|---|
 | KSP Windows + Wine + DXVK | ⭐⭐ | Tinggi |
-| **KSP Linux + Box64** | **⭐⭐⭐⭐** | **Rendah** |
+| **KSP Linux + Box64** | **⭐⭐⭐⭐** | **Low** |
 
-KSP punya Linux native build resmi (OpenGL, x86_64). Box64 tinggal translasi instruksi CPU tanpa perlu terjemahan API Windows.
+KSP has an official native Linux build (OpenGL, x86_64). Box64 only translates CPU instructions, without translating Windows APIs.
 
 ## Touch Control Mapping (KSP-specific)
 
@@ -42,14 +42,14 @@ KSP punya Linux native build resmi (OpenGL, x86_64). Box64 tinggal translasi ins
 | Tap 2 fingers | Stage (Space) |
 | 4 corner buttons | SAS, RCS, Map, Maneuver |
 
-## Profil Perangkat (auto-detect)
+## Device Profiles (Auto-detected)
 
-| Profil | Untuk | Renderer | Resolusi | FPS |
+| Profile | For | Renderer | Resolution | FPS |
 |---|---|---|---|---|
 | **Snapdragon** | Adreno GPU | Vulkan | 1280×720 | 30 |
 | **Helio / MediaTek** | Mali GPU (default) | OpenGL ES (`-force-gles`) | 960×540 | 30 |
 
-Profil dideteksi dari `Build.SOC_MANUFACTURER` dan bisa diganti di Pengaturan.
+The profile is detected from `Build.SOC_MANUFACTURER` and can be changed in Settings.
 
 ## Build Requirements
 - Android Studio Hedgehog+

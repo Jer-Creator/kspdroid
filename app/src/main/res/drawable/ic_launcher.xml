@@ -30,11 +30,11 @@
         android:fillColor="#FF5722"
         android:pathData="M52,84 L54,94 L56,84 Z" />
 
-    <!-- Sayap kiri -->
+    <!-- Left wing -->
     <path
         android:fillColor="#B0BEC5"
         android:pathData="M46,56 L34,66 L46,64 Z" />
-    <!-- Sayap kanan -->
+    <!-- Right wing -->
     <path
         android:fillColor="#B0BEC5"
         android:pathData="M62,56 L74,66 L62,64 Z" />

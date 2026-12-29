@@ -1,11 +1,11 @@
 package com.kspdroid.model
 
 /**
- * Status instalasi KSP (Linux build).
+ * KSP installation status (Linux build).
  */
 data class KspInstallation(
     val isInstalled: Boolean = false,
-    val gamePath: String = "",              // folder berisi KSP.x86_64
+    val gamePath: String = "",              // folder containing KSP.x86_64
     val executablePath: String = "",        // .../KSP.x86_64
     val version: String = "",               // e.g. "1.12.5"
     val unityVersion: String = "",          // e.g. "2019.4.18f1"
@@ -14,7 +14,7 @@ data class KspInstallation(
 )
 
 /**
- * Konfigurasi runtime Box64 + grafis untuk KSP.
+ * Box64 and graphics runtime configuration for KSP.
  */
 data class KspConfig(
     val deviceProfile: DeviceProfile = DeviceProfile.HELIO,
@@ -27,15 +27,15 @@ data class KspConfig(
     val audioEnabled: Boolean = true,
     val audioDriver: AudioDriver = AudioDriver.PULSEAUDIO,
     val forceGlesVersion: Int = 32,         // GLES 3.2
-    val enableZink: Boolean = false,        // OpenGL via Vulkan (kalau renderer=OPENGL)
+    val enableZink: Boolean = false,        // OpenGL via Vulkan (when renderer=OPENGL)
     val ldPreload: List<String> = emptyList(),
     val extraEnv: Map<String, String> = emptyMap(),
     val maxPhysicsDeltaTime: Float = 0.04f, // KSP physics tuning
-    val extraArgs: String = ""              // args CLI untuk KSP.x86_64
+    val extraArgs: String = ""              // CLI arguments for KSP.x86_64
 )
 
 enum class Renderer(val label: String, val flag: String) {
-    VULKAN("Vulkan (tercepat)", "-force-vulkan"),
+    VULKAN("Vulkan (Fastest)", "-force-vulkan"),
     OPENGL("OpenGL (via Zink)", "-force-glcore"),
     OPENGL_ES("OpenGL ES", "-force-gles")
 }
@@ -65,7 +65,7 @@ enum class Box64Preset(val label: String, val envVars: Map<String, String>) {
         "BOX64_UNITYPLAYER" to "1"
     )),
 
-    KSP_COMPATIBILITY("KSP Compatibility (slow, stabil)", mapOf(
+    KSP_COMPATIBILITY("KSP Compatibility (slow, stable)", mapOf(
         "BOX64_DYNAREC_BIGBLOCK" to "0",
         "BOX64_DYNAREC_STRONGMEM" to "1",
         "BOX64_DYNAREC_SAFEFLAGS" to "2",
@@ -75,7 +75,7 @@ enum class Box64Preset(val label: String, val envVars: Map<String, String>) {
 }
 
 /**
- * Info runtime saat KSP sedang berjalan.
+ * Runtime information while KSP is running.
  */
 data class KspRuntimeStatus(
     val isRunning: Boolean = false,
@@ -92,7 +92,7 @@ enum class KspScene {
 }
 
 /**
- * Mod yang terdeteksi di GameData/.
+ * Mod detected in GameData/.
  */
 data class KspMod(
     val name: String,
@@ -105,16 +105,16 @@ data class KspMod(
 )
 
 /**
- * Profil perangkat — pilih sesuai chipset HP.
+ * Device profile — choose according to the phone chipset.
  *  • Snapdragon/Adreno → Vulkan 1280×720
- *  • Helio/MediaTek/Mali → OpenGL ES 960×540 (driver Vulkan MediaTek lemah)
+ *  • Helio/MediaTek/Mali → OpenGL ES 960×540 (MediaTek Vulkan driver is slower)
  */
 enum class DeviceProfile(val label: String, val summary: String) {
     SNAPDRAGON("Snapdragon (Adreno)", "Vulkan · 1280×720 · FPS 30"),
     HELIO("Helio / MediaTek (Mali)", "OpenGL ES · 960×540 · FPS 30")
 }
 
-/** Konfigurasi awal untuk tiap profil. */
+/** Default configuration for each profile. */
 fun defaultConfigFor(profile: DeviceProfile): KspConfig = when (profile) {
     DeviceProfile.SNAPDRAGON -> KspConfig(
         deviceProfile = DeviceProfile.SNAPDRAGON,
@@ -132,7 +132,7 @@ fun defaultConfigFor(profile: DeviceProfile): KspConfig = when (profile) {
     )
 }
 
-/** Deteksi otomatis profil dari Build.SOC_MANUFACTURER / Build.HARDWARE. */
+/** Automatically detect the profile from Build.SOC_MANUFACTURER / Build.HARDWARE. */
 fun detectDeviceProfile(): DeviceProfile {
     val soc = if (android.os.Build.VERSION.SDK_INT >= 31)
         android.os.Build.SOC_MANUFACTURER.lowercase() else ""
@@ -141,6 +141,6 @@ fun detectDeviceProfile(): DeviceProfile {
         soc.contains("qualcomm") || soc.contains("snapdragon") -> DeviceProfile.SNAPDRAGON
         soc.contains("mediatek") || soc.contains("helio") -> DeviceProfile.HELIO
         hw.contains("qcom") || hw.contains("kalama") || hw.contains("lahaina") -> DeviceProfile.SNAPDRAGON
-        else -> DeviceProfile.HELIO   // default aman: Mali/GLES
+        else -> DeviceProfile.HELIO   // safe default: Mali/GLES
     }
 }

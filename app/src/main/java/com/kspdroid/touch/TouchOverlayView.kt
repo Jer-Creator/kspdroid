@@ -12,7 +12,7 @@ import com.kspdroid.model.TouchButton
 import com.kspdroid.model.ButtonGroup
 
 /**
- * Overlay transparan yang menggambar tombol touch control di atas SurfaceView game.
+ * Transparent overlay that draws touch controls over the game's SurfaceView.
  */
 @SuppressLint("ViewConstructor")
 class TouchOverlayView(context: Context) : View(context) {
@@ -82,7 +82,7 @@ class TouchOverlayView(context: Context) : View(context) {
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        // Update pressed state untuk visual feedback
+        // Update pressed state for visual feedback
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
                 val idx = event.actionIndex

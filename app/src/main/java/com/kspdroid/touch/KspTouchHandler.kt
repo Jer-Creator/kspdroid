@@ -7,9 +7,9 @@ import kotlin.math.abs
 import kotlin.math.sqrt
 
 /**
- * Menerjemahkan sentuhan Android menjadi input mouse/keyboard/axis untuk KSP.
+ * Translate Android touch input into mouse, keyboard, and axis input for KSP.
  *
- * Perilaku tergantung scene (VAB/SPH vs Flight vs Map) — bisa di-set via setScene().
+ * Behavior depends on the scene (VAB/SPH vs Flight vs Map) — set via setScene().
  */
 class KspTouchHandler(
     private var screenW: Int,
@@ -70,16 +70,16 @@ class KspTouchHandler(
                 downTime = System.currentTimeMillis()
                 moved = false
 
-                // Cek overlay button
+                // Check overlay buttons
                 val btn = hitButton(x, y)
                 if (btn != null) {
                     activeButtons.add(btn.id)
                     applyButton(btn, pressed = true)
-                    mode = TouchMode.NONE   // ditangani tombol, bukan gesture
+                    mode = TouchMode.NONE   // handled by buttons, not gestures
                     return
                 }
 
-                // Cek virtual joystick (kiri bawah) untuk flight control
+                // Check the virtual joystick (bottom left) for flight controls
                 if (scene == KspScene.FLIGHT && isInJoystickZone(x, y)) {
                     mode = TouchMode.JOYSTICK
                     joystickPointerId = pid
@@ -119,7 +119,7 @@ class KspTouchHandler(
                         val held = System.currentTimeMillis() - downTime
                         mode = if (held > rightClickDelayMs) TouchMode.RIGHT_DRAG else TouchMode.DRAG
                         moved = true
-                        // Kirim tombol mouse turun
+                        // Send mouse button down
                         val btn = if (mode == TouchMode.RIGHT_DRAG) 1 else 0
                         NativeBridge.sendMouseEvent(NativeBridge.MOUSE_DOWN, x, y, btn)
                     }
@@ -152,7 +152,7 @@ class KspTouchHandler(
                 }
             }
             else -> {
-                // Tombol yang ditahan (throttle)
+                // Held button (throttle)
                 for (id in activeButtons.toList()) {
                     val b = profile.buttons.firstOrNull { it.id == id } ?: continue
                     if (b.mapping.holdable) applyButton(b, pressed = true, repeat = true)
@@ -166,7 +166,7 @@ class KspTouchHandler(
         val x = e.getX(idx); val y = e.getY(idx)
         pointers.remove(pid)
 
-        // Release tombol
+        // Release buttons
         if (activeButtons.isNotEmpty()) {
             for (id in activeButtons.toList()) {
                 profile.buttons.firstOrNull { it.id == id }?.let { applyButton(it, pressed = false) }
@@ -295,7 +295,7 @@ class KspTouchHandler(
     }
 }
 
-// Helper ekstensi agar handler bisa mengirim JSON profil ke native
+// Extension helper that lets the handler send the profile JSON to native code
 private fun NativeBridge.sendTouchProfileJson(p: KspTouchProfile) {
-    // Placeholder — serialisasi dilakukan di sisi Kotlin saat init
+    // Placeholder — serialization is performed on the Kotlin side during initialization
 }

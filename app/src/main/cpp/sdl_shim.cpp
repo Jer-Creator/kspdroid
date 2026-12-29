@@ -5,11 +5,11 @@
  * ke SDL event queue lewat fungsi internal, supaya game melihatnya sebagai
  * input mouse/keyboard normal.
  *
- * Implementasi nyata bergantung pada cara Box64 memuat SDL2. Dua strategi:
- *  (A) dlopen libSDL2.so yang di-load KSP, ambil simbol SDL_PushEvent (bila ada)
- *  (B) tulis langsung ke event device /dev/input via uinput (butuh izin)
+ * The real implementation depends on how Box64 loads SDL2. Two strategies:
+ *  (A) dlopen the libSDL2.so loaded by KSP and obtain the SDL_PushEvent symbol (if available)
+ *  (B) write directly to the /dev/input event device via uinput (requires permission)
  *
- * Di sini kita pakai strategi (A) dengan resolusi simbol dinamis.
+ * This implementation uses strategy (A) with dynamic symbol resolution.
  */
 #include <jni.h>
 #include <android/log.h>
@@ -25,7 +25,7 @@
 
 namespace sdlshim {
 
-// ─── Tipe dasar ala SDL (tanpa perlu header SDL) ───
+// ─── Basic SDL-style types (no SDL header required) ───
 typedef uint32_t Uint32;
 typedef uint8_t  Uint8;
 
@@ -33,7 +33,7 @@ typedef uint8_t  Uint8;
 typedef struct SDL_Window SDL_Window;
 typedef struct SDL_Surface SDL_Surface;
 
-// SDL_Event adalah union besar; kita definisikan struct minimal yang cukup.
+// SDL_Event is a large union; define the minimal structure required here.
 struct SDL_Event { Uint32 type; Uint8 padding[56]; };
 
 typedef int  (*fn_SDL_PushEvent)(void*);
@@ -59,11 +59,11 @@ static const Uint32 SDL_CONTROLLERAXISMOTION = 0x650;
 
 bool init(int w, int h) {
     LOGI("init SDL shim %dx%d", w, h);
-    // Cari libSDL2 yang sudah dipetakan di proses
+    // Find libSDL2 that is already mapped into the process
     g_sdl = dlopen("libSDL2.so", RTLD_NOW | RTLD_GLOBAL);
     if (!g_sdl) {
-        LOGE("dlopen libSDL2.so gagal: %s", dlerror());
-        // Tetap return true — event injection akan di-skip, bukan fatal
+        LOGE("dlopen libSDL2.so failed: %s", dlerror());
+        // Return true anyway — event injection is skipped, not fatal
         return true;
     }
     g_pushEvent = (fn_SDL_PushEvent) dlsym(g_sdl, "SDL_PushEvent");
@@ -99,7 +99,7 @@ static bool push_raw(const void* ev, int size) {
 }
 
 bool touch(int id, int action, float x, float y, float pressure) {
-    // Bentuk SDL_TouchFingerEvent (isi disesuaikan)
+    // Build SDL_TouchFingerEvent (fields adjusted as needed)
     struct { Uint32 type; Uint8 pad[60]; } ev;
     memset(&ev, 0, sizeof(ev));
     ev.type = (action == 0) ? SDL_FINGERDOWN : (action == 1 ? SDL_FINGERUP : SDL_FINGERMOTION);
@@ -110,7 +110,7 @@ bool key(int vkey, bool pressed) {
     struct { Uint32 type; Uint8 pad[56]; } ev;
     memset(&ev, 0, sizeof(ev));
     ev.type = pressed ? SDL_KEYDOWN : SDL_KEYUP;
-    // (keystate & scancode diisi oleh implementasi penuh)
+    // (keystate and scancode are populated by the full implementation)
     return push_raw(&ev, sizeof(ev));
 }
 

@@ -12,7 +12,7 @@ import com.kspdroid.R
 import com.kspdroid.ui.GameActivity
 
 /**
- * Foreground service agar proses KSP (via Box64) tidak dibunuh OS saat di background.
+ * Foreground service that prevents the OS from killing KSP via Box64 while in the background.
  */
 class GameRuntimeService : Service() {
 
@@ -39,8 +39,8 @@ class GameRuntimeService : Service() {
             Notification.Builder(this)
 
         return builder
-            .setContentTitle("KSPDroid berjalan")
-            .setContentText("Kerbal Space Program sedang aktif (PID $gamePid)")
+            .setContentTitle("KSPDroid is running")
+            .setContentText("Kerbal Space Program is active (PID $gamePid)")
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setContentIntent(open)
             .setOngoing(true)
@@ -52,7 +52,7 @@ class GameRuntimeService : Service() {
             val ch = NotificationChannel(
                 CHANNEL_ID, "KSP Runtime",
                 NotificationManager.IMPORTANCE_LOW
-            ).apply { description = "Menjaga proses game tetap hidup" }
+            ).apply { description = "Keeps the game process alive" }
             (getSystemService(NotificationManager::class.java)).createNotificationChannel(ch)
         }
     }

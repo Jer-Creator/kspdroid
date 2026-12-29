@@ -1,13 +1,13 @@
 /**
- * box64_runner.cpp — menjalankan KSP.x86_64 (Linux ELF x86_64) via Box64 di Android ARM64.
+ * box64_runner.cpp — runs KSP.x86_64 (Linux ELF x86_64) via Box64 on Android ARM64.
  *
  * Strategi:
  *  1. fork() → child
- *  2. child: setup env (LD_LIBRARY_PATH, BOX64_*), chdir ke working dir,
+ *  2. child: set up the environment (LD_LIBRARY_PATH, BOX64_*), chdir to the working directory,
  *     exec box64 <KSP.x86_64> <args>
  *  3. parent: kembalikan PID
  *
- * Box64 binary + libs disimpan di filesDir/box64/ (diekstrak dari assets saat instalasi).
+ * The Box64 binary and libraries are stored in filesDir/box64/ (extracted from assets during installation).
  */
 #include <jni.h>
 #include <android/log.h>
@@ -65,14 +65,14 @@ bool set_env_from_json(const std::string& json) {
 }
 
 bool self_test() {
-    // Cek box64 binary ada & executable
+    // Check that the Box64 binary exists and is executable
     if (g_box64_bin.empty()) return false;
     return access(g_box64_bin.c_str(), X_OK) == 0;
 }
 
 std::string version() {
     // Jalankan `box64 -v` singkat
-    if (g_box64_bin.empty()) return "box64 (belum diekstrak)";
+    if (g_box64_bin.empty()) return "box64 (not extracted)";
     FILE* p = popen((g_box64_bin + " --version 2>&1 | head -1").c_str(), "r");
     if (!p) return "unknown";
     char buf[256] = {0};
@@ -89,7 +89,7 @@ int launch(const std::string& exe, const std::string& workdir,
            int renderer, const std::string& res, bool fullscreen,
            const std::string& extra_args, const std::string& env_json) {
 
-    // Resolusi env dari JSON
+    // Resolve environment variables from JSON
     set_env_from_json(env_json);
 
     // Flag renderer
@@ -131,17 +131,17 @@ int launch(const std::string& exe, const std::string& workdir,
     LOGI("Launching: %s", exe.c_str());
     pid_t pid = fork();
     if (pid < 0) {
-        LOGE("fork() gagal: %s", strerror(errno));
+        LOGE("fork() failed: %s", strerror(errno));
         return -1;
     }
     if (pid == 0) {
         // ─── Child ───
         if (!workdir.empty()) {
             if (chdir(workdir.c_str()) != 0)
-                LOGE("chdir(%s) gagal", workdir.c_str());
+                LOGE("chdir(%s) failed", workdir.c_str());
         }
         execvp(argv[0], argv.data());
-        LOGE("execvp gagal: %s", strerror(errno));
+        LOGE("execvp failed: %s", strerror(errno));
         _exit(127);
     }
 
@@ -155,7 +155,7 @@ bool stop(int pid, bool force) {
     if (pid <= 0) return false;
     int sig = force ? SIGKILL : SIGTERM;
     if (kill(pid, sig) != 0) {
-        // Coba bunuh seluruh process group
+        // Try to terminate the entire process group
         kill(-pid, sig);
     }
     if (g_pid == pid) g_pid = -1;

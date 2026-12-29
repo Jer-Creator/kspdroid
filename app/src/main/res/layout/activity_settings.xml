@@ -14,7 +14,7 @@
         android:paddingTop="8dp"
         android:paddingBottom="24dp">
 
-        <!-- ===== Perangkat ===== -->
+        <!-- ===== Device ===== -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -32,11 +32,11 @@
 
                 <TextView
                     style="@style/AppTheme.CardHeader"
-                    android:text="PERANGKAT" />
+                    android:text="DEVICE" />
 
                 <TextView
                     style="@style/AppTheme.FieldLabel"
-                    android:text="Profil perangkat" />
+                    android:text="Device profile" />
 
                 <Spinner
                     android:id="@+id/spinnerProfile"
@@ -47,7 +47,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- ===== Grafis ===== -->
+        <!-- ===== Graphics ===== -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -65,7 +65,7 @@
 
                 <TextView
                     style="@style/AppTheme.CardHeader"
-                    android:text="GRAFIS" />
+                    android:text="GRAPHICS" />
 
                 <TextView
                     style="@style/AppTheme.FieldLabel"

@@ -1,17 +1,17 @@
 package com.kspdroid.native
 
 /**
- * JNI bridge ke native C++ untuk menjalankan KSP (Linux x86_64) via Box64.
+ * JNI bridge to native C++ for running KSP (Linux x86_64) via Box64.
  *
- * libkspdroid.so = library inti (JNI bridge) — wajib ada.
- * libSDL2.so / libbox64.so = opsional; bila belum ada, app tetap jalan
- * dalam mode terbatas (UI terbuka, tombol Play belum berfungsi).
+ * libkspdroid.so = core JNI bridge library — required.
+ * libSDL2.so / libbox64.so = optional; if missing, the app continues
+ * in limited mode (UI opens, but the Play button will not work).
  */
 object NativeBridge {
 
     private var initialized = false
 
-    /** Pesan error terakhir — aman dibaca walau library gagal dimuat. */
+    /** Most recent error message — remains readable if a library fails to load. */
     var lastError: String = ""
         private set
 
@@ -19,29 +19,29 @@ object NativeBridge {
     fun init(filesDir: String, cacheDir: String): Boolean {
         if (initialized) return true
 
-        // 1) Library inti + STL
+        // 1) Core library and STL
         try {
             System.loadLibrary("c++_shared")
             System.loadLibrary("kspdroid")
         } catch (e: UnsatisfiedLinkError) {
-            lastError = "libkspdroid gagal dimuat: ${e.message}"
+            lastError = "libkspdroid failed to load: ${e.message}"
             android.util.Log.e("NativeBridge", lastError)
             return false
         }
 
-        // 2) Library opsional — hilang tidak menggagalkan init
+        // 2) Optional libraries — missing libraries do not fail initialization
         for (lib in listOf("SDL2", "box64")) {
             try {
                 System.loadLibrary(lib)
             } catch (e: UnsatisfiedLinkError) {
-                android.util.Log.w("NativeBridge", "$lib tidak tersedia (opsional): ${e.message}")
+                android.util.Log.w("NativeBridge", "$lib unavailable (optional): ${e.message}")
             }
         }
 
         initialized = try {
             nInit(filesDir, cacheDir)
         } catch (t: Throwable) {
-            lastError = t.message ?: "nInit() gagal"
+            lastError = t.message ?: "nInit() failed"
             false
         }
         return initialized
@@ -92,7 +92,7 @@ object NativeBridge {
     private external fun nInit(filesDir: String, cacheDir: String): Boolean
     external fun shutdown(): Boolean
 
-    // ─── Konstanta (object tidak boleh punya companion object) ───
+    // ─── Constants (objects cannot have companion objects) ───
     const val TOUCH_DOWN = 0
     const val TOUCH_UP = 1
     const val TOUCH_MOVE = 2

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Aksen brand mode gelap: hijau muda agar terbaca di atas permukaan gelap -->
+    <!-- Dark-mode brand accent: light green for readability on dark surfaces -->
     <color name="ksp_primary">#86D88A</color>
     <color name="ksp_on_primary">#00391A</color>
     <color name="ksp_primary_container">#1B5E20</color>
     <color name="ksp_on_primary_container">#B4F0B6</color>
 
-    <!-- Skema Material 3 gelap — netral silver-grey -->
+    <!-- Dark Material 3 scheme — neutral silver-grey -->
     <color name="md_theme_secondary">#B6CCBA</color>
     <color name="md_theme_onSecondary">#213528</color>
     <color name="md_theme_secondaryContainer">#374B3D</color>

@@ -1,5 +1,5 @@
 /**
- * KSPDroid — JNI Bridge utama
+ * KSPDroid — Main JNI Bridge
  * Menghubungkan Kotlin NativeBridge dengan Box64 runner + SDL shim.
  */
 #include <jni.h>
@@ -62,7 +62,7 @@ Java_com_kspdroid_native_NativeBridge_nInit(JNIEnv* env, jobject, jstring filesD
     setenv("BOX64_PATH",             (std::string(fd) + "/box64").c_str(), 1);
     setenv("BOX64_NOBANNER", "1", 1);
     setenv("BOX64_DYNAREC", "1", 1);
-    // Unity player hint — Box64 punya jalur khusus untuk Unity
+    // Unity player hint — Box64 has a dedicated Unity path
     setenv("BOX64_UNITYPLAYER", "1", 1);
 
     env->ReleaseStringUTFChars(filesDir, fd);
@@ -77,7 +77,7 @@ JNIEXPORT jboolean JNICALL
 Java_com_kspdroid_native_NativeBridge_setBox64Env(JNIEnv* env, jobject, jstring json) {
     const char* j = env->GetStringUTFChars(json, nullptr);
     bool ok = box64::set_env_from_json(j);
-    if (!ok) g_last_error = "setBox64Env gagal";
+    if (!ok) g_last_error = "setBox64Env failed";
     env->ReleaseStringUTFChars(json, j);
     return ok ? JNI_TRUE : JNI_FALSE;
 }
@@ -105,7 +105,7 @@ Java_com_kspdroid_native_NativeBridge_launchKsp(JNIEnv* env, jobject,
     const char* ej = env->GetStringUTFChars(envJson, nullptr);
 
     int pid = box64::launch(e, wd, renderer, r, fullscreen, ea, ej);
-    if (pid <= 0) g_last_error = "launchKsp gagal — cek path & box64";
+    if (pid <= 0) g_last_error = "launchKsp failed — check the path and Box64";
 
     env->ReleaseStringUTFChars(exe, e);
     env->ReleaseStringUTFChars(workdir, wd);

@@ -1,11 +1,11 @@
 #!/bin/sh
 # ─────────────────────────────────────────────────────────────
-#  fetch-deps.sh — ambil prebuilt Box64 + SDL2 untuk Android arm64
+#  fetch-deps.sh — fetch prebuilt Box64 + SDL2 for Android arm64
 #
-#  Menyalin binary ke app/src/main/jniLibs/arm64-v8a/ setelah
-#  di-download & disiapkan.
+#  Copy binaries to app/src/main/jniLibs/arm64-v8a/ after
+#  downloading and preparing them.
 #
-#  Jalankan: sh scripts/fetch-deps.sh
+#  Run: sh scripts/fetch-deps.sh
 # ─────────────────────────────────────────────────────────────
 set -e
 
@@ -13,7 +13,7 @@ JNI_DIR="app/src/main/jniLibs/arm64-v8a"
 CACHE_DIR=".deps-cache"
 mkdir -p "$JNI_DIR" "$CACHE_DIR"
 
-echo "==> Menyiapkan dependensi KSPDroid"
+echo "==> Preparing KSPDroid dependencies"
 
 # ─── 1. Box64 (cross-compiled untuk Android arm64) ───
 # Sumber: github.com/ptitSeb/box64
@@ -26,10 +26,10 @@ if [ ! -f "$JNI_DIR/libbox64.so" ]; then
   if [ ! -d "$CACHE_DIR/box64" ]; then
     git clone --depth 1 --branch "$BOX64_TAG" "$BOX64_REPO" "$CACHE_DIR/box64"
   fi
-  echo "==> Box64 akan di-build via NDK (lihat scripts/build-box64.sh)"
-  echo "    Setelah build selesai, salin hasilnya ke $JNI_DIR/libbox64.so"
+  echo "==> Box64 will be built via the NDK (see scripts/build-box64.sh)"
+  echo "    After building, copy the result to $JNI_DIR/libbox64.so"
 else
-  echo "==> libbox64.so sudah ada, lewati"
+  echo "==> libbox64.so already exists, skipping"
 fi
 
 # ─── 2. SDL2 (cross-compiled untuk Android arm64) ───
@@ -42,18 +42,18 @@ if [ ! -f "$JNI_DIR/libSDL2.so" ]; then
   if [ ! -d "$CACHE_DIR/SDL" ]; then
     git clone --depth 1 --branch "$SDL_TAG" "$SDL_REPO" "$CACHE_DIR/SDL"
   fi
-  echo "==> SDL2 akan di-build via NDK (lihat scripts/build-sdl2.sh)"
-  echo "    Setelah build selesai, salin hasilnya ke $JNI_DIR/libSDL2.so"
+  echo "==> SDL2 will be built via the NDK (see scripts/build-sdl2.sh)"
+  echo "    After building, copy the result to $JNI_DIR/libSDL2.so"
 else
-  echo "==> libSDL2.so sudah ada, lewati"
+  echo "==> libSDL2.so already exists, skipping"
 fi
 
-# ─── 3. KSP Box64 runtime files (opsional, dari game sendiri) ───
+# ─── 3. KSP Box64 runtime files (optional, from the game itself) ───
 echo ""
-echo "==> Catatan penting:"
-echo "    • KSPDroid TIDAK menyertakan file game KSP."
-echo "    • Kamu perlu KSP Linux build legal (dari Steam/GOG) yang disalin ke HP."
-echo "    • Box64 & SDL2 perlu di-build sendiri via NDK — lihat scripts/build-*.sh"
+echo "==> Important notes:"
+echo "    • KSPDroid does NOT include KSP game files."
+echo "    • You need a legal KSP Linux build (from Steam/GOG) copied to the phone."
+echo "    • Box64 & SDL2 must be built separately via the NDK — see scripts/build-*.sh"
 echo ""
-echo "==> Selesai. Cek status:"
+echo "==> Done. Check status:"
 ls -la "$JNI_DIR" 2>/dev/null || true

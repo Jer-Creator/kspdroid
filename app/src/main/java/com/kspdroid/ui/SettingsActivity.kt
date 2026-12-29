@@ -10,8 +10,8 @@ import com.kspdroid.store.GameStore
 import com.kspdroid.native.NativeBridge
 
 /**
- * Layar pengaturan: profil perangkat (Snapdragon / Helio), renderer,
- * resolusi, preset Box64, FPS.
+ * Settings screen: device profile (Snapdragon / Helio), renderer,
+ * resolution, Box64 preset, and FPS.
  */
 class SettingsActivity : AppCompatActivity() {
 
@@ -35,7 +35,7 @@ class SettingsActivity : AppCompatActivity() {
         val btnSave = findViewById<android.widget.Button>(R.id.btnSave)
         val tvVersion = findViewById<android.widget.TextView>(R.id.tvNativeVersion)
 
-        // ── Profil perangkat ──
+        // ── Device profile ──
         val profiles = DeviceProfile.values()
         profileSpinner.adapter = android.widget.ArrayAdapter(this,
             R.layout.item_spinner, profiles.map { it.label })
@@ -53,7 +53,7 @@ class SettingsActivity : AppCompatActivity() {
             R.layout.item_spinner, presets.map { it.label })
         presetSpinner.setSelection(presets.indexOf(cfg.box64Preset))
 
-        // ── Resolusi ──
+        // ── Resolution ──
         val resolutions = listOf("800x600", "960x540", "1024x576", "1280x720", "1600x900", "1920x1080")
         resSpinner.adapter = android.widget.ArrayAdapter(this,
             R.layout.item_spinner, resolutions)
@@ -69,8 +69,8 @@ class SettingsActivity : AppCompatActivity() {
         cbAudio.isChecked = cfg.audioEnabled
         cbZink.isChecked = cfg.enableZink
 
-        // Pilih profil → langsung set default renderer/resolusi/FPS.
-        // Guard: callback awal Spinner (saat layout) tidak boleh menimpa config tersimpan.
+        // Selecting a profile immediately applies its default renderer, resolution, and FPS.
+        // Guard: the initial Spinner callback must not overwrite the saved configuration.
         var lastProfile = cfg.deviceProfile
         profileSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, pos: Int, id: Long) {
@@ -101,7 +101,7 @@ class SettingsActivity : AppCompatActivity() {
             )
             store.saveConfig(newCfg)
             NativeBridge.setBox64Env(GameStore.envJson(newCfg.box64Preset))
-            android.widget.Toast.makeText(this, "Pengaturan disimpan", android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(this, "Settings saved", android.widget.Toast.LENGTH_SHORT).show()
             finish()
         }
     }

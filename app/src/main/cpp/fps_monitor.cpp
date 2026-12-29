@@ -1,8 +1,8 @@
 /**
  * fps_monitor.cpp — baca FPS & scene dari statistik bersama.
  *
- * Catatan: Android bionic tidak punya shm_open(), jadi statistik disimpan di
- * memori proses (placeholder). Nanti bisa diganti memfd/file + inotify bila
+ * Note: Android Bionic does not provide shm_open(), so statistics are stored in
+ * process memory (placeholder). This can later be replaced with memfd/file + inotify if
  * hook in-game tersedia.
  */
 #include <android/log.h>

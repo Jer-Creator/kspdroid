@@ -6,7 +6,7 @@ import com.kspdroid.model.*
 import java.io.File
 
 /**
- * Menyimpan konfigurasi KSP, instalasi, dan profil touch ke SharedPreferences + file JSON.
+ * Stores KSP configuration, installation, and touch profile in SharedPreferences and JSON files.
  */
 class GameStore(private val ctx: Context) {
 
@@ -39,7 +39,7 @@ class GameStore(private val ctx: Context) {
         prefs.getString(KEY_TOUCH, null)?.let { gson.fromJson(it, KspTouchProfile::class.java) }
             ?: KspTouchProfile()
 
-    // ─── Scan mod dari GameData/ ───
+    // ─── Scan mods from GameData/ ───
     fun scanMods(gamePath: String): List<KspMod> {
         val gd = File(gamePath, "GameData")
         if (!gd.exists() || !gd.isDirectory) return emptyList()
@@ -56,7 +56,7 @@ class GameStore(private val ctx: Context) {
         private const val KEY_CONFIG = "ksp_config"
         private const val KEY_TOUCH = "ksp_touch_profile"
 
-        /** Serialisasi env vars Box64 preset ke JSON untuk native. */
+        /** Serialize Box64 preset environment variables to JSON for native code. */
         fun envJson(p: Box64Preset): String = Gson().toJson(p.envVars)
     }
 }

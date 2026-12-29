@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:background="?android:attr/colorBackground">
 
-    <!-- Toolbar ala RimDroid: judul di atas latar halaman -->
+    <!-- RimDroid-style toolbar: title above the page background -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -29,7 +29,7 @@
             android:paddingEnd="16dp"
             android:paddingBottom="24dp">
 
-            <!-- ===== Kartu instance (seperti kartu instance RimDroid) ===== -->
+            <!-- ===== Instance card (RimDroid-style) ===== -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -78,7 +78,7 @@
                                 android:id="@+id/tvSubtitle"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:text="Belum terpasang"
+                                android:text="Not installed"
                                 android:textColor="?attr/colorPrimary"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -98,7 +98,7 @@
                             android:layout_weight="1"
                             android:layout_marginEnd="6dp"
                             android:enabled="false"
-                            android:text="▶  Mainkan" />
+                            android:text="▶  Play" />
 
                         <Button
                             android:id="@+id/btnPickFolder"
@@ -106,12 +106,12 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_marginStart="6dp"
-                            android:text="Pilih Folder" />
+                            android:text="Select Folder" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ===== Kartu instalasi ===== -->
+            <!-- ===== Installation card ===== -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -129,7 +129,7 @@
 
                     <TextView
                         style="@style/AppTheme.CardHeader"
-                        android:text="INSTALASI" />
+                        android:text="INSTALLATION" />
 
                     <TextView
                         android:id="@+id/tvStatus"
@@ -153,7 +153,7 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_marginEnd="6dp"
-                            android:text="Verifikasi" />
+                            android:text="Verify" />
 
                         <Button
                             android:id="@+id/btnGamedata"
@@ -166,7 +166,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ===== Kartu konfigurasi ===== -->
+            <!-- ===== Configuration card ===== -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -184,7 +184,7 @@
 
                     <TextView
                         style="@style/AppTheme.CardHeader"
-                        android:text="KONFIGURASI" />
+                        android:text="CONFIGURATION" />
 
                     <TextView
                         android:id="@+id/tvConfig"
@@ -192,7 +192,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:lineSpacingExtra="3dp"
-                        android:text="Memuat konfigurasi…"
+                        android:text="Loading configuration…"
                         android:textColor="?attr/colorOnSurface"
                         android:textSize="13sp" />
 
@@ -202,7 +202,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Pengaturan" />
+                        android:text="Settings" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -210,7 +210,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="KSPDroid tidak menyertakan file game.\nKamu perlu KSP Linux build legal."
+                android:text="KSPDroid does not include game files.\nYou need a legal KSP Linux build."
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="11sp" />
 

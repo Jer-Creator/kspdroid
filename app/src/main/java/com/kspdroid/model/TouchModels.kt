@@ -1,7 +1,7 @@
 package com.kspdroid.model
 
 /**
- * Profil touch control KSP (dapat disimpan per-user).
+ * KSP touch-control profile (can be saved per user).
  */
 data class KspTouchProfile(
     val name: String = "KSP Default (Landscape)",
@@ -15,7 +15,7 @@ data class KspTouchProfile(
 data class TouchButton(
     val id: String,
     val label: String,
-    val x: Float,            // 0..1 relatif layar
+    val x: Float,            // 0..1 relative to screen
     val y: Float,
     val width: Float,
     val height: Float,
@@ -33,7 +33,7 @@ data class InputMapping(
     val mouseButton: Int = -1,        // 0=L, 1=R, 2=M
     val scrollDelta: Int = 0,
     val vkey: Int = -1,               // Windows/Unity virtual keycode
-    val holdable: Boolean = false     // true untuk tombol tahan (throttle)
+    val holdable: Boolean = false     // true for held buttons (throttle)
 )
 
 enum class InputType {
@@ -68,12 +68,12 @@ enum class GestureType {
 }
 
 /**
- * Default tombol KSP untuk landscape phone/tablet.
- * Layout: flight controls di kiri & kanan bawah, editor tools di atas.
+ * Default KSP buttons for landscape phones/tablets.
+ * Layout: flight controls in the lower left and right, editor tools at the top.
  */
 fun defaultKspButtons(): List<TouchButton> = listOf(
-    // ─── KIRI: Attitude control (pitch/yaw/roll) ───
-    // (analog joystick virtual ditangani terpisah, ini tombol aja)
+    // ─── LEFT: Attitude control (pitch/yaw/roll) ───
+    // (The virtual analog joystick is handled separately; these are buttons only)
     TouchButton("pitch_up", "▲", 0.06f, 0.70f, 0.09f, 0.09f,
         InputMapping(InputType.AXIS_PITCH, vkey = 87), ButtonGroup.FLIGHT),   // W
     TouchButton("pitch_dn", "▼", 0.06f, 0.88f, 0.09f, 0.09f,
@@ -83,7 +83,7 @@ fun defaultKspButtons(): List<TouchButton> = listOf(
     TouchButton("yaw_r",   "▶", 0.11f, 0.79f, 0.09f, 0.09f,
         InputMapping(InputType.AXIS_YAW, vkey = 68), ButtonGroup.FLIGHT),     // D
 
-    // ─── KANAN BAWAH: Throttle & Stage ───
+    // ─── LOWER RIGHT: Throttle & Stage ───
     TouchButton("thr_up",   "THR+", 0.86f, 0.82f, 0.11f, 0.07f,
         InputMapping(InputType.THROTTLE_UP, vkey = 16, holdable = true)),     // Shift
     TouchButton("thr_dn",   "THR−", 0.86f, 0.90f, 0.11f, 0.07f,
@@ -91,7 +91,7 @@ fun defaultKspButtons(): List<TouchButton> = listOf(
     TouchButton("stage",    "STAGE", 0.86f, 0.70f, 0.11f, 0.09f,
         InputMapping(InputType.STAGE, vkey = 32)),                            // Space
 
-    // ─── KANAN ATAS: Toggles ───
+    // ─── UPPER RIGHT: Toggles ───
     TouchButton("sas",   "SAS", 0.90f, 0.06f, 0.08f, 0.06f,
         InputMapping(InputType.TOGGLE_SAS, vkey = 84)),                       // T
     TouchButton("rcs",   "RCS", 0.90f, 0.14f, 0.08f, 0.06f,
@@ -101,13 +101,13 @@ fun defaultKspButtons(): List<TouchButton> = listOf(
     TouchButton("light", "LIGHT", 0.90f, 0.30f, 0.08f, 0.06f,
         InputMapping(InputType.TOGGLE_LIGHTS, vkey = 85)),                    // U
 
-    // ─── KIRI ATAS: Time warp ───
+    // ─── UPPER LEFT: Time warp ───
     TouchButton("warp_up", ",", 0.02f, 0.05f, 0.06f, 0.05f,
         InputMapping(InputType.TIME_WARP_UP, vkey = 190)),                    // .
     TouchButton("warp_dn", ",,", 0.09f, 0.05f, 0.06f, 0.05f,
         InputMapping(InputType.TIME_WARP_DOWN, vkey = 188)),                  // ,
 
-    // ─── TENGAH ATAS: Map & Menu ───
+    // ─── TOP CENTER: Map & Menu ───
     TouchButton("map",   "MAP", 0.45f, 0.02f, 0.07f, 0.05f,
         InputMapping(InputType.TOGGLE_MAP, vkey = 77)),                       // M
     TouchButton("qs",    "F5", 0.53f, 0.02f, 0.05f, 0.05f,

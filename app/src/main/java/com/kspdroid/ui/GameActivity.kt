@@ -21,8 +21,8 @@ import com.kspdroid.touch.TouchOverlayView
 import java.io.File
 
 /**
- * Layar game: SurfaceView + overlay touch control.
- * Menjalankan KSP.x86_64 via Box64 dan menampilkan frame di SurfaceView.
+ * Game screen: SurfaceView with touch control overlay.
+ * Runs KSP.x86_64 via Box64 and displays frames in the SurfaceView.
  */
 class GameActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
@@ -53,7 +53,7 @@ class GameActivity : AppCompatActivity(), SurfaceHolder.Callback {
         val install = store.loadInstallation()
 
         if (install == null || !File(install.executablePath).exists()) {
-            toast("Instalasi KSP tidak ditemukan")
+            toast("KSP installation not found")
             finish(); return
         }
 
@@ -84,7 +84,7 @@ class GameActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
         overlay.onTouchListener = { ev -> touchHandler.onTouch(ev) }
 
-        // Konfigurasi Box64 & SDL sebelum launch
+        // Configure Box64 and SDL before launch
         NativeBridge.setBox64Env(GameStore.envJson(cfg.box64Preset))
         NativeBridge.initSDL2(1280, 720)
 
@@ -108,9 +108,9 @@ class GameActivity : AppCompatActivity(), SurfaceHolder.Callback {
         )
         running = gamePid > 0
         if (!running) {
-            toast("Gagal menjalankan KSP: ${NativeBridge.lastError}")
+            toast("Failed to launch KSP: ${NativeBridge.lastError}")
         } else {
-            // Jalankan service foreground supaya game tidak dibunuh OS
+            // Run a foreground service to prevent the OS from killing the game
             startForegroundService(Intent(this, com.kspdroid.service.GameRuntimeService::class.java)
                 .putExtra("pid", gamePid))
             hudHandler.post(hudUpdater)
@@ -151,7 +151,7 @@ class GameActivity : AppCompatActivity(), SurfaceHolder.Callback {
         NativeBridge.detachSurface()
     }
 
-    // ─── Input fisik (keyboard eksternal, mouse BT) ───
+    // ─── Physical input (external keyboard, Bluetooth mouse) ───
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         NativeBridge.sendKeyEvent(mapAndroidKey(keyCode), true)
@@ -176,13 +176,13 @@ class GameActivity : AppCompatActivity(), SurfaceHolder.Callback {
         return super.onGenericMotionEvent(event)
     }
 
-    private fun mapAndroidKey(k: Int): Int = k  // KSP vkey ≈ Android keycode untuk huruf
+    private fun mapAndroidKey(k: Int): Int = k  // KSP vkey approximately matches Android keycode for letters
 
     // ─── Lifecycle ───
 
     override fun onPause() {
         super.onPause()
-        // Jangan stop game, biarkan jalan di background
+        // Do not stop the game; leave it running in the background
     }
 
     override fun onDestroy() {
@@ -194,7 +194,7 @@ class GameActivity : AppCompatActivity(), SurfaceHolder.Callback {
 
     private fun stopAndExit() {
         running = false
-        toast("KSP berhenti")
+        toast("KSP stopped")
         finish()
     }
 
